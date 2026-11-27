@@ -245,3 +245,7 @@
  .roof-continuous{height:auto;min-height:710px}
  .roof-continuous .roof-approved-sticky{position:relative;height:auto;min-height:710px}
 }
+
+/* Mobile navigation: desktop remains a traditional editorial website. */
+.mobile-dock{display:none}
+@media(max-width:760px){.mobile-dock{display:flex;position:fixed;z-index:90;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));align-items:center;justify-content:space-around;gap:2px;background:#202c25f5;color:#f6f3ec;padding:9px 5px;border:1px solid #ffffff25;border-radius:20px;box-shadow:0 10px 35px #0f201d40;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.mobile-dock a{display:flex;flex:1;min-width:0;min-height:44px;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:#f6f3ec;font-size:.66rem;text-decoration:none}.mobile-dock svg{width:21px;height:21px}.mobile-dock a:focus-visible{outline:2px solid #d5a78b;border-radius:8px}.mobile-dock a:active{color:#eab99a}.footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}#questions{scroll-margin-top:85px}}
