@@ -1,18 +1,18 @@
 import Link from "next/link";
 import {Arrow,ServicesMotion,HouseJourney} from "../components/HomeMotion";
 import Cta from "../components/Cta";
+import TerritoryMap from "../components/TerritoryMap";
 import { SERVICES, PROJECTS, PHOTO_NOTE } from "../lib/data";
 import styles from "./home.module.css";
 
-// Existing service and project illustrations are preserved.
-// The roof exploded artwork is the original approved PNG in public/images/toiture.
+// Illustrative photographs pending approved local assets.
 const heroImage = "https://images.unsplash.com/photo-1576703190985-b4a7bfa1f1ae?auto=format&fit=crop&w=2000&q=85";
 
 export default function Home() {
   return (
     <>
       <section className={styles.hero} aria-labelledby="home-hero-title">
-        <div className={styles.heroPhoto} style={{ backgroundImage: 'url("' + heroImage + '")' }} role="img" aria-label="Architecture bordelaise photographiée à la lumière dorée" />
+        <div className={styles.heroPhoto} style={{ backgroundImage: 'url("' + heroImage + '")' }} role="img" aria-label="Photographie illustrative d’architecture" />
         <div className={styles.heroShade} />
         <div className={styles.heroInner}>
           <p className={styles.heroEyebrow}>ARTISAN COUVREUR · BORDEAUX & ALENTOURS</p>
@@ -87,16 +87,11 @@ export default function Home() {
             <p>Basés dans la métropole bordelaise, nous intervenons auprès des particuliers pour leurs projets de couverture et de rénovation.</p>
             <Link href="/zones-intervention" className={styles.darkLink}>Nos zones d’intervention <Arrow/></Link>
           </div>
-          <div className={styles.territoryPanel} aria-label="Exemples de communes desservies autour de Bordeaux">
-            <span className={styles.panelTop}>GIRONDE · NOUVELLE-AQUITAINE</span>
-            <strong>Bordeaux<span>.</span></strong>
-            <p>Mérignac · Pessac · Talence · Cenon<br />Le Bouscat et alentours</p>
-            <div className={styles.panelBottom}><span>ANCRAGE LOCAL</span></div>
-          </div>
+          <div className={styles.realMap}><TerritoryMap/></div>
         </div>
       </section>
 
-      <Cta title="Une question ?" description="Parlons de votre projet." />
+      <section className={styles.faqSection} id="questions"><div className={styles.shell}><p className={styles.miniLabel}>Vos questions</p><h2>Parlons simplement.</h2>{[["Comment obtenir un devis ?","Décrivez votre besoin. Une visite pourra être organisée pour évaluer les travaux nécessaires."],["Intervenez-vous pour des fuites ?","Précisez le problème et son urgence. L’artisan vous confirmera sa disponibilité."],["Comment savoir si ma toiture nécessite une rénovation ?","Des infiltrations ou des tuiles abîmées peuvent justifier un diagnostic professionnel. Ne montez pas sur le toit."],["Intervenez-vous dans ma commune ?","Indiquez votre commune afin de confirmer la prise en charge."]].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}<Link href="/contact" className={styles.darkLink}>Poser une question <Arrow/></Link></div></section><Cta title="Une question ?" description="Parlons de votre projet." />
     </>
   );
 }
