@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Roof from "../components/Roof";
+import {Arrow,ServicesMotion,HouseJourney} from "../components/HomeMotion";
 import Cta from "../components/Cta";
 import { SERVICES, PROJECTS, PHOTO_NOTE } from "../lib/data";
 import styles from "./home.module.css";
@@ -16,11 +16,11 @@ export default function Home() {
         <div className={styles.heroShade} />
         <div className={styles.heroInner}>
           <p className={styles.heroEyebrow}>ARTISAN COUVREUR · BORDEAUX & ALENTOURS</p>
-          <h1 id="home-hero-title">Le<br />savoir-faire<br /><em>au sommet.</em></h1>
+          <h1 id="home-hero-title">Votre maison.<br /><em>Notre savoir-faire.</em></h1>
           <p className={styles.heroSub}>Couverture, rénovation et étanchéité à Bordeaux et dans les communes voisines.</p>
           <div className={styles.heroActions}>
-            <Link href="/demande-de-devis" className={styles.lightButton}>Demander un devis <span aria-hidden="true">↗</span></Link>
-            <Link href="/prestations/urgence-toiture" className={styles.outlineButton}>Urgence toiture <span aria-hidden="true">↗</span></Link>
+            <Link href="/demande-de-devis" className={styles.lightButton}>Demander un devis <Arrow/></Link>
+            <Link href="/prestations/urgence-toiture" className={styles.outlineButton}>Urgence toiture <Arrow/></Link>
           </div>
         </div>
         <div className={styles.heroBottom}>
@@ -29,33 +29,21 @@ export default function Home() {
         </div>
       </section>
 
+      <section className={styles.humanStrip}><div className={styles.shell}><div className={styles.humanRow}><div className={styles.portrait} aria-label="Emplacement réservé à la photographie de l’artisan"><svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="20" cy="13" r="6"/><path d="M7 34c0-8 5-12 13-12s13 4 13 12"/></svg></div><div><p className={styles.miniLabel}>Un interlocuteur dédié</p><h2>Votre artisan, à vos côtés.</h2><p>Un accompagnement de votre premier appel aux finitions.</p></div><Link href="/entreprise" className={styles.darkLink}>Faisons connaissance <Arrow/></Link></div></div></section>
       <section className={styles.expertise} id="expertises" aria-labelledby="home-expertise-title">
         <div className={styles.shell}>
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionIndex}>01.</span>
             <div>
               <p className={styles.miniLabel}>LE CHAMP DE NOS INTERVENTIONS</p>
               <h2 id="home-expertise-title">Nos expertises.</h2>
             </div>
-            <Link href="/prestations" className={styles.headerLink}>Toutes les prestations <span aria-hidden="true">↗</span></Link>
+            <Link href="/prestations" className={styles.headerLink}>Toutes les prestations <Arrow/></Link>
           </div>
-          <div className={styles.serviceGrid}>
-            {SERVICES.map((service, index) => (
-              <Link href={"/prestations/" + service.slug} key={service.slug} className={styles.serviceCard}>
-                <span className={styles.servicePhoto} style={{ backgroundImage: 'url("' + service.image + '")' }} aria-hidden="true" />
-                <span className={styles.serviceLine}>
-                  <span className={styles.serviceNumber}>{"0" + (index + 1)}</span>
-                  <strong>{service.title}</strong>
-                  <span className={styles.serviceArrow} aria-hidden="true">↗</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-          <p className={styles.serviceNote}>Chaque toiture est différente. Nous adaptons les interventions à l’état de l’existant.</p>
+          <ServicesMotion services={SERVICES}/><p className={styles.serviceNote}>Chaque toiture est différente. Nous adaptons les interventions à l’état de l’existant.</p>
         </div>
       </section>
 
-      <Roof />
+      <HouseJourney image={heroImage}/>
 
       <section className={styles.craft} aria-labelledby="craft-heading">
         <div className={styles.craftPhoto} role="img" aria-label="Architecture et détails de toiture" />
@@ -63,28 +51,27 @@ export default function Home() {
           <span className={styles.craftEyebrow}>LE GESTE & LA MATIÈRE</span>
           <h2 id="craft-heading">Des toitures<br />qui traversent<br /><em>le temps.</em></h2>
           <p>Un chantier réussi se reconnaît dans le soin apporté aux détails. De l’étude des besoins aux finitions, nous recherchons la solution adaptée à chaque habitation.</p>
-          <Link href="/entreprise" className={styles.darkLink}>Découvrir notre approche <span aria-hidden="true">↗</span></Link>
+          <Link href="/entreprise" className={styles.darkLink}>Découvrir notre approche <Arrow/></Link>
         </div>
       </section>
 
       <section className={styles.projects} aria-labelledby="projects-heading">
         <div className={styles.shell}>
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionIndex}>03.</span>
             <div>
               <p className={styles.miniLabel}>L’ATTENTION PORTÉE AUX DÉTAILS</p>
-              <h2 id="projects-heading">Réalisations récentes.</h2>
+              <h2 id="projects-heading">Inspirations & savoir-faire.</h2>
             </div>
-            <Link href="/realisations" className={styles.headerLink}>Voir la galerie <span aria-hidden="true">↗</span></Link>
+            <Link href="/realisations" className={styles.headerLink}>Voir la galerie <Arrow/></Link>
           </div>
           <div className={styles.projectGrid}>
             {PROJECTS.slice(0, 3).map((project, i) => (
               <Link href="/realisations" className={styles.projectCard} key={project.slug}>
                 <div className={styles.projectPhoto} style={{ backgroundImage: 'url("' + project.image + '")' }} aria-hidden="true">
-                  <span>{"0" + (i + 1)}</span>
+                  
                 </div>
                 <span className={styles.projectMeta}>{project.category} · {project.city}</span>
-                <span className={styles.projectBottom}><strong>{project.name}</strong><span aria-hidden="true">↗</span></span>
+                <span className={styles.projectBottom}><strong>{project.name}</strong><Arrow/></span>
               </Link>
             ))}
           </div>
@@ -95,16 +82,16 @@ export default function Home() {
       <section className={styles.territory} aria-labelledby="territory-heading">
         <div className={styles.shell + " " + styles.territoryGrid}>
           <div className={styles.territoryCopy}>
-            <p className={styles.miniLabel}>04. — PROXIMITÉ</p>
+            <p className={styles.miniLabel}>PROXIMITÉ</p>
             <h2 id="territory-heading">Nos racines,<br /><em>Bordeaux et ses alentours.</em></h2>
             <p>Basés dans la métropole bordelaise, nous intervenons auprès des particuliers pour leurs projets de couverture et de rénovation.</p>
-            <Link href="/zones-intervention" className={styles.darkLink}>Nos zones d’intervention <span aria-hidden="true">↗</span></Link>
+            <Link href="/zones-intervention" className={styles.darkLink}>Nos zones d’intervention <Arrow/></Link>
           </div>
           <div className={styles.territoryPanel} aria-label="Exemples de communes desservies autour de Bordeaux">
             <span className={styles.panelTop}>GIRONDE · NOUVELLE-AQUITAINE</span>
             <strong>Bordeaux<span>.</span></strong>
             <p>Mérignac · Pessac · Talence · Cenon<br />Le Bouscat et alentours</p>
-            <div className={styles.panelBottom}><span>ANCRAGE LOCAL</span><span>↗ 33</span></div>
+            <div className={styles.panelBottom}><span>ANCRAGE LOCAL</span></div>
           </div>
         </div>
       </section>
