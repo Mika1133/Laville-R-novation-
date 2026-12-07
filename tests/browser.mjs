@@ -14,9 +14,9 @@ try{
   const page=await context.newPage();page.on("pageerror",error=>errors.push(String(error)));
   await page.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
   for(const path of ["/","/prestations","/realisations","/entreprise","/rendez-vous","/demande-de-devis","/contact","/connect","/pro","/pro/demo"]){
-   const response=await page.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(response?.status(),200,path+" @ "+width);await page.locator("main").first().waitFor();
-   const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
-   assert.ok(dimensions.scroll<=dimensions.viewport+4,path+" overflow @ "+width+": "+JSON.stringify(dimensions));
+   const response=await page.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(response?.status(),200,path+" @ "+width);await page.locator("main").first().waitFor();await page.waitForTimeout(100);
+   const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll("body *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>document.documentElement.clientWidth+4}).slice(0,8).map(e=>({tag:e.tagName,class:e.className?.baseVal??e.className,right:Math.round(e.getBoundingClientRect().right)}))}));
+   if(dimensions.scroll>dimensions.viewport+4){await page.screenshot({path:"audit-screens/overflow-"+width+"-"+path.replaceAll("/","_")+".png",fullPage:true,animations:"disabled"});throw Error(path+" overflow @ "+width+": "+JSON.stringify(dimensions))}
   }
   await page.goto(base);await page.screenshot({path:"audit-screens/home-"+width+".png",fullPage:true,animations:"disabled"});
   await page.getByRole("button",{name:"Couverture",exact:true}).last().click();await page.getByRole("heading",{name:"Une couverture durable."}).waitFor();
