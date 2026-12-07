@@ -1,0 +1,1 @@
+import RequestForm from "../../../components/RequestForm";export const metadata={title:"Échange de coordonnées"};export default function Page(){return <RequestForm kind="qr"/>}
