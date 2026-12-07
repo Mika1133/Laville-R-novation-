@@ -53,6 +53,7 @@ begin
  end loop;
 end $$;
 grant insert on public.laville_requests, public.laville_clients to service_role;
+grant select on public.laville_media to service_role;
 -- One lead-to-client record per submitted request, grouped by the administrator later.
 create function public.laville_create_client_from_request() returns trigger
 language plpgsql security invoker set search_path='' as $
