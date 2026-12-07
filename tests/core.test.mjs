@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {calculateDraft} from "../lib/billing.mjs";
+import {publicIdentity,makeVCard} from "../lib/business.mjs";
+test("mixed VAT, discount and deposit are computed in cents",()=>{const r=calculateDraft([{quantity:25,price:65,tax:10},{quantity:12,price:45,tax:10},{quantity:1,price:80,tax:20}],{discount:10,deposit:500});assert.equal(r.ht,202050);assert.equal(r.vat,20925);assert.equal(r.total,222975);assert.equal(r.balance,172975)});
+test("5.5 percent rounds to the cent",()=>{const r=calculateDraft([{quantity:1,price:19.99,tax:5.5}]);assert.equal(r.ht,1999);assert.equal(r.vat,110);assert.equal(r.total,2109)});
+test("franchise and excess deposit",()=>{const r=calculateDraft([{quantity:2,price:30,tax:20}],{vatFree:true,deposit:75});assert.equal(r.vat,0);assert.equal(r.balance,-1500)});
+test("negative and nonfinite inputs cannot create negative invoice lines",()=>{const r=calculateDraft([{quantity:-1,price:100,tax:20},{quantity:Infinity,price:100,tax:20}],{discount:-10});assert.equal(r.total,0)});
+test("contact identity fails closed with no configuration",()=>{assert.equal(publicIdentity({}).configured,false);assert.throws(()=>makeVCard(publicIdentity({})));assert.equal(publicIdentity({LAVILLE_SITE_URL:"http://example.test"}).site,"")});
+test("vCard escapes separators and newlines",()=>{const id=publicIdentity({LAVILLE_PUBLIC_NAME:"Exemple, Artisan\nFN:Autre",LAVILLE_PUBLIC_PHONE:"+33000000000",LAVILLE_SITE_URL:"https://example.test/connect"});assert.equal(id.site,"https://example.test");const v=makeVCard(id);assert.ok(v.startsWith("BEGIN:VCARD\r\nVERSION:3.0\r\n"));assert.ok(v.includes("FN:Exemple\\, Artisan\\nFN:Autre\r\n"));assert.ok(v.endsWith("END:VCARD\r\n"))});
