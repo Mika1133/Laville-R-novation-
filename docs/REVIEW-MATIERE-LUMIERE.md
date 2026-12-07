@@ -25,3 +25,9 @@ Ivoire / forêt profonde / terre cuite ; site éditorial desktop, navigation tac
 
 ## Déploiement
 Aucun déploiement Vercel ou Lovable autorisé à ce stade. GitHub branche feature/matiere-lumiere-v2 ; main non modifiée. Ne pas utiliser l'agent IA Lovable.
+
+## Revue statique supplémentaire : portfolio et motion
+- Galerie de réalisations remplacée par de vrais emplacements configurables, sans villes ou projets inventés.
+- Composition asymétrique sur desktop, grille équilibrée sur mobile. Déplacement horizontal limité au desktop, révélation alternée et zoom photo. Les animations respectent prefers-reduced-motion.
+- PORTRAIT partagé entre accueil, entreprise et Connect. Emplacements HERO, HOUSE, CRAFT et PORTFOLIO centralisés dans lib/portfolio.js.
+- Le chargement de photos réelles, les tests visuels, le focus de la visionneuse, le cadrage du parcours maison et la compilation restent à valider. Aucun déploiement effectué.
