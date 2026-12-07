@@ -2,7 +2,9 @@ import Link from "next/link";
 import {Arrow,ServicesMotion,HouseJourney} from "../components/HomeMotion";
 import Cta from "../components/Cta";
 import TerritoryMap from "../components/TerritoryMap";
-import { SERVICES, PROJECTS, PHOTO_NOTE } from "../lib/data";
+import { SERVICES } from "../lib/data";
+import { PORTRAIT, HOUSE } from "../lib/portfolio";
+import { PhotoSlot, Portfolio, ScrollComposition } from "../components/EditorialMotion";
 import styles from "./home.module.css";
 
 // Illustrative photographs pending approved local assets.
@@ -29,7 +31,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.humanStrip}><div className={styles.shell}><div className={styles.humanRow}><div className={styles.portrait} aria-label="Emplacement réservé à la photographie de l’artisan"><svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="20" cy="13" r="6"/><path d="M7 34c0-8 5-12 13-12s13 4 13 12"/></svg></div><div><p className={styles.miniLabel}>Un interlocuteur dédié</p><h2>Votre artisan, à vos côtés.</h2><p>Un accompagnement de votre premier appel aux finitions.</p></div><Link href="/entreprise" className={styles.darkLink}>Faisons connaissance <Arrow/></Link></div></div></section>
+      <section className={styles.humanStrip}><div className={styles.shell}><div className={styles.humanRow}><div className={styles.portrait}><PhotoSlot src={PORTRAIT.src} alt={PORTRAIT.alt} label="Portrait à intégrer" portrait/></div><div><p className={styles.miniLabel}>Un interlocuteur dédié</p><h2>Votre artisan, à vos côtés.</h2><p>Un accompagnement de votre premier appel aux finitions.</p></div><Link href="/entreprise" className={styles.darkLink}>Faisons connaissance <Arrow/></Link></div></div></section>
       <section className={styles.expertise} id="expertises" aria-labelledby="home-expertise-title">
         <div className={styles.shell}>
           <div className={styles.sectionHeader}>
@@ -39,45 +41,23 @@ export default function Home() {
             </div>
             <Link href="/prestations" className={styles.headerLink}>Toutes les prestations <Arrow/></Link>
           </div>
-          <ServicesMotion services={SERVICES}/><p className={styles.serviceNote}>Chaque toiture est différente. Nous adaptons les interventions à l’état de l’existant.</p>
+          <ScrollComposition><div data-motion="up"><ServicesMotion services={SERVICES}/></div></ScrollComposition><p className={styles.serviceNote}>Chaque toiture est différente. Nous adaptons les interventions à l’état de l’existant.</p>
         </div>
       </section>
 
-      <HouseJourney image={heroImage}/>
+      <HouseJourney image={HOUSE.src || heroImage}/>
 
-      <section className={styles.craft} aria-labelledby="craft-heading">
-        <div className={styles.craftPhoto} role="img" aria-label="Architecture et détails de toiture" />
-        <div className={styles.craftCopy}>
+      <ScrollComposition><section className={styles.craft} aria-labelledby="craft-heading">
+        <div className={styles.craftPhoto} data-motion="left" role="img" aria-label="Architecture et détails de toiture, illustration" />
+        <div className={styles.craftCopy} data-motion="right">
           <span className={styles.craftEyebrow}>LE GESTE & LA MATIÈRE</span>
           <h2 id="craft-heading">Des toitures<br />qui traversent<br /><em>le temps.</em></h2>
           <p>Un chantier réussi se reconnaît dans le soin apporté aux détails. De l’étude des besoins aux finitions, nous recherchons la solution adaptée à chaque habitation.</p>
           <Link href="/entreprise" className={styles.darkLink}>Découvrir notre approche <Arrow/></Link>
         </div>
-      </section>
+      </section></ScrollComposition>
 
-      <section className={styles.projects} aria-labelledby="projects-heading">
-        <div className={styles.shell}>
-          <div className={styles.sectionHeader}>
-            <div>
-              <p className={styles.miniLabel}>L’ATTENTION PORTÉE AUX DÉTAILS</p>
-              <h2 id="projects-heading">Inspirations & savoir-faire.</h2>
-            </div>
-            <Link href="/realisations" className={styles.headerLink}>Voir la galerie <Arrow/></Link>
-          </div>
-          <div className={styles.projectGrid}>
-            {PROJECTS.slice(0, 3).map((project, i) => (
-              <Link href="/realisations" className={styles.projectCard} key={project.slug}>
-                <div className={styles.projectPhoto} style={{ backgroundImage: 'url("' + project.image + '")' }} aria-hidden="true">
-                  
-                </div>
-                <span className={styles.projectMeta}>{project.category} · {project.city}</span>
-                <span className={styles.projectBottom}><strong>{project.name}</strong><Arrow/></span>
-              </Link>
-            ))}
-          </div>
-          <p className={styles.photoNote}>{PHOTO_NOTE}</p>
-        </div>
-      </section>
+      <Portfolio/>
 
       <section className={styles.territory} aria-labelledby="territory-heading">
         <div className={styles.shell + " " + styles.territoryGrid}>
