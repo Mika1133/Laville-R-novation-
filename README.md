@@ -2,9 +2,9 @@
 Site Next.js indépendant, direction artistique approuvée. GitHub est la source de vérité.
 
 ## Développement et contrôle
-Node 22 : `npm install && npm run dev`. `npm test` puis `npm run build`.
+Node 22 : `npm ci && npm run dev`. `npm test` puis `npm run build`.
 `npx playwright install chromium` puis `npm run test:browser` (après compilation).
-GitHub Actions compile, teste et capture les écrans sans déployer. Les dépendances directes sont épinglées ; générer et versionner package-lock.json avant production.
+GitHub Actions compile, teste et capture les écrans sans déployer. Le fichier package-lock.json est versionné. Les sept images WebP d’illustration sont locales ; les crédits sont dans public/images/editorial/CREDITS.md.
 
 ## Pages
 Accueil, prestations, maison interactive, réalisations, entreprise, zone, contact, devis, rendez-vous, carte digitale et échange QR, Laville Pro et son éditeur de brouillons.
