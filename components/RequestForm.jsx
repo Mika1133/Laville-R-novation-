@@ -4,8 +4,8 @@ import AntiSpam from "./AntiSpam";
 import Link from "next/link";
 import {SERVICES} from "../lib/data";
 import styles from "./RequestForm.module.css";
-export default function RequestForm({kind="devis"}) {
- const [step,setStep]=useState(kind==="qr"?2:0),[fields,setFields]=useState({need:kind==="qr"?"Échange de coordonnées":"",city:kind==="qr"?"Non renseignée":"",description:"",name:"",email:"",phone:"",date:"",period:"",consent:false}),[status,setStatus]=useState(""),[config,setConfig]=useState(null),[token,setToken]=useState(""),[resetKey,setResetKey]=useState(0),[busy,setBusy]=useState(false),[sent,setSent]=useState(false);
+export default function RequestForm({kind="devis",initialNeed=""}) {
+ const [step,setStep]=useState(kind==="qr"?2:initialNeed?1:0),[fields,setFields]=useState({need:kind==="qr"?"Échange de coordonnées":initialNeed,city:kind==="qr"?"Non renseignée":"",description:"",name:"",email:"",phone:"",date:"",period:"",consent:false}),[status,setStatus]=useState(""),[config,setConfig]=useState(null),[token,setToken]=useState(""),[resetKey,setResetKey]=useState(0),[busy,setBusy]=useState(false),[sent,setSent]=useState(false);
  useEffect(()=>{let alive=true;fetch("/api/requests",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(alive)setConfig(c||{enabled:false})}).catch(()=>{if(alive)setConfig({enabled:false})});return()=>{alive=false}},[]);
  const set=(key,value)=>setFields(s=>({...s,[key]:value}));
  const label=kind==="rdv"?"Demander un rendez-vous":kind==="contact"?"Poser une question":kind==="qr"?"Échanger nos coordonnées":"Demander un devis";
