@@ -1,5 +1,5 @@
 // One-time import of editorial reference images; not photographs of Laville's projects.
-import {mkdir,readFile,writeFile,rename,rm} from "node:fs/promises";
+import {mkdir,readFile,rename,rm} from "node:fs/promises";
 import {execFileSync} from "node:child_process";
 import sharp from "sharp";
 const root="public/images/editorial";
@@ -20,8 +20,8 @@ for(const [name,id,width] of refs){
   const data=await readFile(tmp);
   const input=sharp(data,{limitInputPixels:80000000});const meta=await input.metadata();
   if(!meta.width||!meta.height||meta.width<650||meta.height<400)throw Error("Invalid source "+name);
-  await input.rotate().resize({width,height:width,fit:"inside",withoutEnlargement:true}).webp({quality:84}).toFile(root+"/"+name+".webp.tmp");
-  await rename(root+"/"+name+".webp.tmp",root+"/"+name+".webp");
+  await input.rotate().resize({width,height:width,fit:"inside",withoutEnlargement:true}).webp({quality:84}).toFile(root+"/"+name+".tmp.webp");
+  await rename(root+"/"+name+".tmp.webp",root+"/"+name+".webp");
   console.log("Prepared "+name);
  }finally{await rm(tmp,{force:true})}
 }
