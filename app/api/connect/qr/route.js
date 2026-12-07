@@ -1,0 +1,3 @@
+import QRCode from "qrcode";import {publicIdentity} from "../../../../lib/business.mjs";
+export const runtime="nodejs";export const dynamic="force-dynamic";
+export async function GET(){const {site}=publicIdentity();if(!site)return new Response("Adresse du site non configurée.",{status:503,headers:{"Cache-Control":"no-store"}});const svg=await QRCode.toString(site+"/connect",{type:"svg",margin:4,errorCorrectionLevel:"M",color:{dark:"#202c25",light:"#ffffff"}});return new Response(svg,{headers:{"Content-Type":"image/svg+xml; charset=utf-8","Cache-Control":"no-store","Content-Disposition":"inline; filename=laville-connect.svg","X-Content-Type-Options":"nosniff"}})}
