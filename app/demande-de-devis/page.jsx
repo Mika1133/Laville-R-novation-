@@ -1,1 +1,1 @@
-import RequestForm from "../../components/RequestForm";export const metadata={title:"Demander un devis"};export default function Page(){return <RequestForm/>}
+import RequestForm from "../../components/RequestForm";import {SERVICES} from "../../lib/data";export const metadata={title:"Demander un devis"};export default async function Page({searchParams}){const {service}=await searchParams;const initialNeed=service==="urgence-toiture"?"Urgence toiture":SERVICES.find(s=>s.slug===service)?.title||"";return <RequestForm initialNeed={initialNeed}/>}
