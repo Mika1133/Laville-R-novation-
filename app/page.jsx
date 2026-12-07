@@ -20,11 +20,11 @@ export default function Home() {
           <p className={styles.heroSub}>Couverture, rénovation et étanchéité à Bordeaux et dans les communes voisines.</p>
           <div className={styles.heroActions}>
             <Link href="/demande-de-devis" className={styles.lightButton}>Demander un devis <Arrow/></Link>
-            <Link href="/prestations/urgence-toiture" className={styles.outlineButton}>Urgence toiture <Arrow/></Link>
+            <Link href="/rendez-vous" className={styles.outlineButton}>Prendre rendez-vous <Arrow/></Link>
           </div>
         </div>
         <div className={styles.heroBottom}>
-          <span>DES TOITURES QUI TRAVERSENT LE TEMPS</span>
+          <span>COUVERTURE · RÉNOVATION · ÉTANCHÉITÉ</span>
           <a href="#expertises">DÉCOUVRIR NOS EXPERTISES <span aria-hidden="true">↓</span></a>
         </div>
       </section>
