@@ -12,11 +12,11 @@ export const dynamic="force-dynamic";
 
 export default async function Home() {
   const {portrait:PORTRAIT,house:HOUSE,hero:HERO,craft:CRAFT,projects}=await publicPortfolio();
-  const heroImage=HERO.src||"https://images.unsplash.com/photo-1576703190985-b4a7bfa1f1ae?auto=format&fit=crop&w=2000&q=85";
+  const heroImage=HERO.src||"/images/editorial/couverture.webp";
   return (
     <>
       <section className={styles.hero} aria-labelledby="home-hero-title">
-        <div className={styles.heroPhoto} style={{ backgroundImage: 'url("' + heroImage + '")' }} role="img" aria-label="Photographie illustrative d’architecture" />
+        <div className={styles.heroPhoto} style={{ backgroundImage: 'url("' + heroImage + '")' }} role="img" aria-label={HERO.src?HERO.alt:"Détail de tuiles en terre cuite, photographie d’illustration"} />
         <div className={styles.heroShade} />
         <div className={styles.heroInner}>
           <p className={styles.heroEyebrow}>ARTISAN COUVREUR · BORDEAUX & ALENTOURS</p>
@@ -28,7 +28,7 @@ export default async function Home() {
           </div>
         </div>
         <div className={styles.heroBottom}>
-          <span>COUVERTURE · RÉNOVATION · ÉTANCHÉITÉ</span>
+          <span>{HERO.src?"COUVERTURE · RÉNOVATION · ÉTANCHÉITÉ":"PHOTOGRAPHIE D’ILLUSTRATION"}</span>
           <a href="#expertises">DÉCOUVRIR NOS EXPERTISES <span aria-hidden="true">↓</span></a>
         </div>
       </section>
@@ -47,7 +47,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <HouseJourney image={HOUSE.src || heroImage}/>
+      <HouseJourney image={HOUSE.src || "/images/editorial/maison.webp"}/>
 
       <ScrollComposition><section className={styles.craft} aria-labelledby="craft-heading">
         <div className={styles.craftPhoto} data-motion="left"><PhotoSlot src={CRAFT.src} alt={CRAFT.alt} label="Photo de l’artisan en intervention à intégrer"/></div>
