@@ -18,6 +18,9 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - name: Prepare missing editorial reference photos
+        run: |
+          if [ ! -f public/images/editorial/maison.webp ]; then node scripts/import-reference-photos.mjs; fi
       - run: npm test
       - run: npm run build
         env:
