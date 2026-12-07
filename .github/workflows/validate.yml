@@ -12,24 +12,73 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 18
+    outputs:
+      vendor: ${{ steps.photos.outputs.vendor }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+      - run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
       - name: Prepare missing editorial reference photos
+        id: photos
         run: |
-          if [ ! -f public/images/editorial/maison.webp ]; then node scripts/import-reference-photos.mjs; fi
+          if [ ! -f public/images/editorial/maison.webp ]; then
+            node scripts/import-reference-photos.mjs
+            echo "vendor=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "vendor=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.photos.outputs.vendor == 'true'
+        with:
+          name: laville-reference-assets
+          path: |
+            public/images/editorial/*.webp
+            package-lock.json
       - run: npm test
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:browser
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: laville-design-audit
           path: audit-screens/
           if-no-files-found: ignore
+  vendor-assets:
+    needs: verify
+    if: needs.verify.outputs.vendor == 'true' && github.ref == 'refs/heads/feature/matiere-lumiere-v2'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: feature/matiere-lumiere-v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: laville-reference-assets
+          path: .
+      - name: Commit only reviewed reference assets and lockfile
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          for name in couverture maison pluie gouttiere matiere entretien facade; do
+            test -s "public/images/editorial/$name.webp"
+            test "$(file -b --mime-type "public/images/editorial/$name.webp")" = image/webp
+          done
+          test -s package-lock.json
+          git add public/images/editorial/couverture.webp public/images/editorial/maison.webp public/images/editorial/pluie.webp public/images/editorial/gouttiere.webp public/images/editorial/matiere.webp public/images/editorial/entretien.webp public/images/editorial/facade.webp package-lock.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Vendor licensed editorial images and dependency lockfile"
+          git push origin HEAD:refs/heads/feature/matiere-lumiere-v2
