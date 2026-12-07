@@ -1,0 +1,1 @@
+export default function manifest(){return {name:"Laville Rénovation — Espace professionnel",short_name:"Laville Pro",start_url:"/pro",scope:"/",display:"standalone",background_color:"#f6f3ec",theme_color:"#26372d",lang:"fr",icons:[{src:"/images/laville-app-placeholder.svg",sizes:"any",type:"image/svg+xml",purpose:"any"}]}}
