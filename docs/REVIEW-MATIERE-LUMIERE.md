@@ -31,3 +31,12 @@ Aucun déploiement Vercel ou Lovable autorisé à ce stade. GitHub branche featu
 - Composition asymétrique sur desktop, grille équilibrée sur mobile. Déplacement horizontal limité au desktop, révélation alternée et zoom photo. Les animations respectent prefers-reduced-motion.
 - PORTRAIT partagé entre accueil, entreprise et Connect. Emplacements HERO, HOUSE, CRAFT et PORTFOLIO centralisés dans lib/portfolio.js.
 - Le chargement de photos réelles, les tests visuels, le focus de la visionneuse, le cadrage du parcours maison et la compilation restent à valider. Aucun déploiement effectué.
+
+## État après extension fonctionnelle
+- QR code SVG et vCard réels, activables après configuration du domaine et de l'identité publique.
+- Schéma Supabase préparé dans docs/backend-schema.sql (non appliqué), réception de demandes avec Turnstile, contrôle du rôle administrateur, cookie HttpOnly, interface CRM/agenda/achats/brouillons. Backend désactivé par défaut.
+- Gestion des médias avec import JPEG optimisé, stockage privé, consentement de publication, projection publique limitée aux images approuvées. Le flux réel n'a pas été testé sur Supabase. Vérifier les droits de publication et la suppression des métadonnées.
+- Générateur PDF de brouillons avec téléchargement et partage natif, tests unitaires incluant la pagination. Les factures définitives et la conformité fiscale ne sont pas validées.
+- Contrôles de compilation GitHub Actions réussis sur les versions intermédiaires. Le premier contrôle navigateur a signalé un débordement à 320 px sur /prestations ; correction de typographie et diagnostic détaillé ajoutés. Dernier contrôle à vérifier sur l'onglet Actions, sans déploiement.
+- Manifeste web app et navigation professionnelle séparée, icône provisoire. Aucun cache de données privées ni synchronisation hors ligne.
+- Points non vérifiés : photos réelles, rendu artistique en navigateur avec toutes les images, base de données, droits RLS, stockage, réservation externe, envois e-mail et émission fiscale. Ne pas publier avant validation.
