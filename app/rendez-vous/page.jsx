@@ -1,0 +1,1 @@
+import RequestForm from "../../components/RequestForm";export const metadata={title:"Demander un rendez-vous"};export default function Page(){return <RequestForm kind="rdv"/>}
