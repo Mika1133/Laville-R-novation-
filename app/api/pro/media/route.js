@@ -1,0 +1,17 @@
+import {cookies} from "next/headers";
+import {backendConfig,getAdmin,sameOrigin} from "../../../../lib/backend";
+import {mediaSlots,mediaHeaders,validMediaId} from "../../../../lib/media-server";
+export const runtime="nodejs";export const dynamic="force-dynamic";
+const json=(data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store"}});
+async function auth(request){const c=backendConfig(),token=(await cookies()).get("laville_admin")?.value;if(!sameOrigin(request,c)||!await getAdmin(token,c))return null;return {c,headers:mediaHeaders(c,token)}}
+export async function POST(request){const s=await auth(request);if(!s)return json({error:"Connexion requise."},401);try{
+ const size=Number(request.headers.get("content-length"));if(!Number.isFinite(size)||size>3400000||size<=0)return json({error:"Limite de 3 Mo par photo."},413);
+ const form=await request.formData(),file=form.get("photo"),slot=form.get("slot"),title=form.get("title"),category=form.get("category"),description=form.get("description");
+ if(!mediaSlots.includes(slot)||!(file instanceof File)||file.type!=="image/jpeg"||file.size>3000000||typeof title!=="string"||!title.trim()||title.length>150||typeof category!=="string"||category.length>100||typeof description!=="string"||description.length>1000)return json({error:"Photo ou informations invalides."},400);
+ const bytes=new Uint8Array(await file.arrayBuffer());if(bytes.length<4||bytes[0]!==255||bytes[1]!==216||bytes[2]!==255||bytes[bytes.length-2]!==255||bytes[bytes.length-1]!==217)return json({error:"Format JPEG invalide."},400);
+ const path="photos/"+crypto.randomUUID()+".jpg";const url=s.c.url+"/storage/v1/object/laville-private/"+path;
+ const upload=await fetch(url,{method:"POST",headers:{...s.headers,"Content-Type":"image/jpeg","x-upsert":"false"},body:bytes,cache:"no-store",signal:AbortSignal.timeout(20000)});if(!upload.ok)return json({error:"Envoi de la photo impossible."},502);
+ const inserted=await fetch(s.c.url+"/rest/v1/laville_media",{method:"POST",headers:{...s.headers,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({slot,title:title.trim(),category,description,storage_path:path,approved_for_publication:false}),cache:"no-store",signal:AbortSignal.timeout(8000)});
+ if(!inserted.ok){await fetch(url,{method:"DELETE",headers:s.headers,signal:AbortSignal.timeout(8000)}).catch(()=>{});return json({error:"Enregistrement de la photo impossible."},502)}return json({ok:true},201);
+ }catch{return json({error:"Envoi impossible."},400)}}
+export async function PATCH(request){const s=await auth(request);if(!s)return json({error:"Connexion requise."},401);try{const {id,publish,confirmed}=await request.json();if(!validMediaId(id)||typeof publish!=="boolean"||(publish&&confirmed!==true))return json({error:"Confirmez votre droit de publier cette photographie."},400);const r=await fetch(s.c.url+"/rest/v1/laville_media?id=eq."+encodeURIComponent(id)+"&slot=in.(portrait,hero,house,craft,project)",{method:"PATCH",headers:{...s.headers,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({approved_for_publication:publish}),cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)return json({error:"Modification impossible."},502);const rows=await r.json();return rows.length?json({ok:true}):json({error:"Photo introuvable."},404)}catch{return json({error:"Modification impossible."},400)}}
