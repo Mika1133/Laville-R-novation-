@@ -52,7 +52,17 @@ begin
   execute format('create policy admin_only on public.%I for all to authenticated using ((select auth.jwt()->''app_metadata''->>''laville_role'')=''admin'') with check ((select auth.jwt()->''app_metadata''->>''laville_role'')=''admin'')',t);
  end loop;
 end $$;
-grant insert on public.laville_requests to service_role;
+grant insert on public.laville_requests, public.laville_clients to service_role;
+-- One lead-to-client record per submitted request, grouped by the administrator later.
+create function public.laville_create_client_from_request() returns trigger
+language plpgsql security invoker set search_path='' as $
+begin
+ insert into public.laville_clients(name,email,phone,source_request_id) values(new.name,new.email,new.phone,new.id);
+ return new;
+end $;
+revoke all on function public.laville_create_client_from_request() from public,anon,authenticated;
+grant execute on function public.laville_create_client_from_request() to service_role;
+create trigger laville_request_client after insert on public.laville_requests for each row execute function public.laville_create_client_from_request();
 -- Storage remains private; only the authenticated admin may manage it.
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values ('laville-private','laville-private',false,12582912,array['image/jpeg','image/png','image/webp','image/avif','application/pdf'])
