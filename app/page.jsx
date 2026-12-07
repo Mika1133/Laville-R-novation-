@@ -3,14 +3,16 @@ import {Arrow,ServicesMotion,HouseJourney} from "../components/HomeMotion";
 import Cta from "../components/Cta";
 import TerritoryMap from "../components/TerritoryMap";
 import { SERVICES } from "../lib/data";
-import { PORTRAIT, HOUSE, HERO, CRAFT } from "../lib/portfolio";
+import {publicPortfolio} from "../lib/media-server";
 import { PhotoSlot, Portfolio, ScrollComposition } from "../components/EditorialMotion";
 import styles from "./home.module.css";
 
 // Illustrative photographs pending approved local assets.
-const heroImage = HERO.src || "https://images.unsplash.com/photo-1576703190985-b4a7bfa1f1ae?auto=format&fit=crop&w=2000&q=85";
+export const dynamic="force-dynamic";
 
-export default function Home() {
+export default async function Home() {
+  const {portrait:PORTRAIT,house:HOUSE,hero:HERO,craft:CRAFT,projects}=await publicPortfolio();
+  const heroImage=HERO.src||"https://images.unsplash.com/photo-1576703190985-b4a7bfa1f1ae?auto=format&fit=crop&w=2000&q=85";
   return (
     <>
       <section className={styles.hero} aria-labelledby="home-hero-title">
@@ -57,7 +59,7 @@ export default function Home() {
         </div>
       </section></ScrollComposition>
 
-      <Portfolio/>
+      <Portfolio projects={projects}/>
 
       <section className={styles.territory} aria-labelledby="territory-heading">
         <div className={styles.shell + " " + styles.territoryGrid}>
