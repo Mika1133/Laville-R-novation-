@@ -3,12 +3,12 @@ import {Arrow,ServicesMotion,HouseJourney} from "../components/HomeMotion";
 import Cta from "../components/Cta";
 import TerritoryMap from "../components/TerritoryMap";
 import { SERVICES } from "../lib/data";
-import { PORTRAIT, HOUSE } from "../lib/portfolio";
+import { PORTRAIT, HOUSE, HERO, CRAFT } from "../lib/portfolio";
 import { PhotoSlot, Portfolio, ScrollComposition } from "../components/EditorialMotion";
 import styles from "./home.module.css";
 
 // Illustrative photographs pending approved local assets.
-const heroImage = "https://images.unsplash.com/photo-1576703190985-b4a7bfa1f1ae?auto=format&fit=crop&w=2000&q=85";
+const heroImage = HERO.src || "https://images.unsplash.com/photo-1576703190985-b4a7bfa1f1ae?auto=format&fit=crop&w=2000&q=85";
 
 export default function Home() {
   return (
@@ -48,7 +48,7 @@ export default function Home() {
       <HouseJourney image={HOUSE.src || heroImage}/>
 
       <ScrollComposition><section className={styles.craft} aria-labelledby="craft-heading">
-        <div className={styles.craftPhoto} data-motion="left" role="img" aria-label="Architecture et détails de toiture, illustration" />
+        <div className={styles.craftPhoto} data-motion="left"><PhotoSlot src={CRAFT.src} alt={CRAFT.alt} label="Photo de l’artisan en intervention à intégrer"/></div>
         <div className={styles.craftCopy} data-motion="right">
           <span className={styles.craftEyebrow}>LE GESTE & LA MATIÈRE</span>
           <h2 id="craft-heading">Des toitures<br />qui traversent<br /><em>le temps.</em></h2>
